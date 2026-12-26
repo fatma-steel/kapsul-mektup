@@ -1,0 +1,15 @@
+@model OpenLetterViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<article class="card letter">
+    <div class="lock-icon open" aria-hidden="true"></div>
+    <h1>@Model.Title</h1>
+    <p class="meta">
+        @Model.SenderName · yazıldı: @TurkeyTime.Format(Model.CreatedAtUtc) · açıldı: @TurkeyTime.Format(Model.UnlockAtUtc)
+    </p>
+    <div class="letter-body">@Model.Body</div>
+</article>
+
+<p class="center"><a class="button secondary" href="/">Sen de bir mektup yaz</a></p>

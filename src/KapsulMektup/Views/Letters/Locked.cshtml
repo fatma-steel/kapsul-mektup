@@ -1,0 +1,20 @@
+@model LockedLetterViewModel
+@{
+    ViewData["Title"] = "Kilitli mektup";
+}
+
+<section class="card center">
+    <div class="lock-icon locked" aria-hidden="true"></div>
+    <h1>Bu mektup henüz kilitli</h1>
+    <p class="lead">"@Model.Title"</p>
+    <p>@Model.SenderName tarafından @TurkeyTime.Format(Model.CreatedAtUtc) tarihinde yazıldı.</p>
+
+    <div class="countdown" data-remaining="@Model.RemainingSeconds" role="timer" aria-live="polite">
+        <div><span data-unit="days">0</span><small>gün</small></div>
+        <div><span data-unit="hours">0</span><small>saat</small></div>
+        <div><span data-unit="minutes">0</span><small>dakika</small></div>
+        <div><span data-unit="seconds">0</span><small>saniye</small></div>
+    </div>
+
+    <p>Açılış: <strong>@TurkeyTime.Format(Model.UnlockAtUtc)</strong></p>
+</section>
