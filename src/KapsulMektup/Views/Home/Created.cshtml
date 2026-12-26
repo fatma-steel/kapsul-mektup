@@ -1,0 +1,26 @@
+@model LetterCreatedViewModel
+@{
+    ViewData["Title"] = "Mektup kilitlendi";
+}
+
+<section class="card center">
+    <div class="lock-icon locked" aria-hidden="true"></div>
+    <h1>Mektubun kilitlendi</h1>
+    <p class="lead">"@Model.Title" <strong>@TurkeyTime.Format(Model.UnlockAtUtc)</strong> tarihinde açılacak.</p>
+
+    <label class="link-label" for="letter-link">Mektubun bağlantısı</label>
+    <div class="copy-row">
+        <input id="letter-link" type="text" value="@Model.Link" readonly />
+        <button type="button" class="button" data-copy-target="letter-link">Kopyala</button>
+    </div>
+
+    <p class="hint">
+        Bu bağlantıyı saklamayı unutma, mektuba başka bir yoldan ulaşılamaz.
+        @if (Model.HasEmail)
+        {
+            <span>Kilit açıldığında alıcıya e-posta ile de haber verilecek.</span>
+        }
+    </p>
+
+    <a class="button secondary" href="/">Yeni mektup yaz</a>
+</section>

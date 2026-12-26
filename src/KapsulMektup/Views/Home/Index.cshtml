@@ -1,0 +1,48 @@
+@model LetterFormModel
+@{
+    ViewData["Title"] = "Yeni mektup";
+}
+
+<section class="hero">
+    <h1>Geleceğe bir mektup bırak</h1>
+    <p>Yaz, bir tarih seç ve kilitle. O gün gelene kadar kimse, sen bile, mektubu okuyamaz.</p>
+</section>
+
+<form class="card letter-form" method="post" asp-controller="Home" asp-action="Index">
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+    <div class="field">
+        <label asp-for="SenderName"></label>
+        <input asp-for="SenderName" placeholder="Örn. Fatma" autocomplete="name" />
+        <span asp-validation-for="SenderName" class="field-error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" placeholder="Örn. Bir yıl sonraki bana" />
+        <span asp-validation-for="Title" class="field-error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Body"></label>
+        <textarea asp-for="Body" rows="10" placeholder="Sevgili gelecekteki ben..."></textarea>
+        <span asp-validation-for="Body" class="field-error"></span>
+    </div>
+
+    <div class="field-row">
+        <div class="field">
+            <label asp-for="UnlockAtLocal"></label>
+            <input asp-for="UnlockAtLocal" type="datetime-local" />
+            <span asp-validation-for="UnlockAtLocal" class="field-error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="RecipientEmail"></label>
+            <input asp-for="RecipientEmail" type="email" placeholder="ornek@mail.com" autocomplete="email" />
+            <span asp-validation-for="RecipientEmail" class="field-error"></span>
+            <small class="hint">Kilit açılınca bu adrese bildirim gider.</small>
+        </div>
+    </div>
+
+    <button type="submit" class="button">Mektubu kilitle</button>
+</form>

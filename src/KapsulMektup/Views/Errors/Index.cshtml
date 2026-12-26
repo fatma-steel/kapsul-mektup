@@ -1,0 +1,10 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Hata";
+}
+
+<section class="card center">
+    <p class="error-code">@Model.StatusCode</p>
+    <h1>@Model.Message</h1>
+    <a class="button" href="/">Ana sayfaya dön</a>
+</section>
