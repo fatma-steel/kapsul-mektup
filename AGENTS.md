@@ -4,7 +4,7 @@ Bu dosya, projede çalışan tüm YZ kodlama asistanlarının (GitHub Copilot, C
 
 ## Proje Özeti
 
-Kapsül Mektup, kullanıcıların geleceğe kilitli mektup yazdığı bir ASP.NET Core MVC uygulamasıdır. Mektup, seçilen açılış zamanına kadar okunamaz; zamanı gelince bağlantı üzerinden açılır ve isteğe bağlı olarak alıcıya e-posta bildirimi gider.
+Kapsül Mektup, kullanıcıların geleceğe kilitli mektup yazdığı bir ASP.NET Core MVC uygulamasıdır. Mektup, seçilen açılış zamanına kadar okunamaz; zamanı gelince aynı bağlantı üzerinden açılır.
 
 ## Teknoloji Yığını
 
@@ -18,7 +18,7 @@ Kapsül Mektup, kullanıcıların geleceğe kilitli mektup yazdığı bir ASP.NE
 1. Tüm uygulama kodu `src/KapsulMektup/` altında yer alır:
    - `Models/` veri ve görünüm modelleri
    - `Data/` `AppDbContext`
-   - `Services/` iş mantığı (`LetterService`, `DeliveryService`, e-posta, zaman yardımcıları)
+   - `Services/` iş mantığı (`LetterService`, doğrulama kuralları, zaman ve bağlantı dizesi yardımcıları)
    - `Controllers/` MVC controller'ları, `Controllers/Api/` JSON API controller'ları
    - `Views/` Razor sayfaları, `wwwroot/` CSS ve JavaScript
 2. Tüm testler `tests/KapsulMektup.Tests/` altında yer alır: `Unit/` birim testleri, `Integration/` uçtan uca testler, `Support/` test yardımcıları.
@@ -38,13 +38,12 @@ Kapsül Mektup, kullanıcıların geleceğe kilitli mektup yazdığı bir ASP.NE
 
 1. Her yeni özellik, endpoint veya iş kuralı için `tests/` altında en az bir test yazılır.
 2. Hata senaryoları (geçmiş tarih, eksik alan, bulunamayan mektup, yanlış anahtar) mutlaka test edilir.
-3. Entegrasyon testleri `KapsulWebFactory` ile yazılır; gerçek e-posta gönderilmez (`FakeEmailSender`), zaman `FakeTimeProvider` ile kontrol edilir.
+3. Entegrasyon testleri `KapsulWebFactory` ile yazılır; her test kendi geçici SQLite veritabanıyla çalışır, zaman `FakeTimeProvider` ile kontrol edilir.
 
 ## Güvenlik Kuralları
 
-1. Gizli anahtarlar (veritabanı adresi, SMTP şifresi, `CRON_SECRET`) asla koda veya repoya yazılmaz; ortam değişkenlerinden okunur. Örnek değerler yalnızca `.env.example` içinde bulunur.
-2. `/api/deliveries/run` uç noktası `X-Cron-Secret` başlığı olmadan çalışmaz; anahtar karşılaştırması sabit zamanlı yapılır.
-3. Loglarda e-posta adresleri maskelenir.
+1. Gizli anahtarlar (veritabanı adresi ve şifresi) asla koda veya repoya yazılmaz; ortam değişkenlerinden okunur. Örnek değerler yalnızca `.env.example` içinde bulunur.
+2. Mektup kimlikleri tahmin edilemeyen `Guid` değerleridir; herkese açık bir mektup listesi eklenmez.
 
 ## Her Değişiklikten Sonra Çalıştırılacak Komutlar
 

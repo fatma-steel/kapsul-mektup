@@ -2,36 +2,35 @@
 
 ## Test Stratejisi
 
-Testler, ürünün tek kritik vaadini korumak üzerine kuruldu: **mektup, açılış zamanından önce hiçbir şekilde okunamaz; açılış anında okunabilir olur.** Bunun yanında doğrulama kuralları, e-posta teslimi ve sistem uç noktaları test edildi.
+Testler, ürünün tek kritik vaadini korumak üzerine kuruldu: **mektup, açılış zamanından önce hiçbir şekilde okunamaz; açılış anında okunabilir olur.** Bunun yanında doğrulama kuralları ve sistem uç noktaları test edildi.
 
-Test projesi: `tests/KapsulMektup.Tests` (xUnit). Toplam **35 test**, iki katmanda:
+Test projesi: `tests/KapsulMektup.Tests` (xUnit). Toplam **26 test**, iki katmanda:
 
-**1. Birim testleri (`Unit/`, 21 test)**: İş mantığı, veritabanı ve zaman kontrollü olarak test edilir.
-
-| Sınıf | Test sayısı | Ne doğrulanıyor? |
-| --- | :---: | --- |
-| `LetterServiceTests` | 10 | Geçerli mektubun kaydı; geçmiş tarih, 30 saniye ve 10 yıldan uzun süre reddi; **tam 1 dakika sınırının kabulü**; boş alanların her biri için ayrı hata; metin kırpma ve boş e-postanın `null` saklanması; açılıştan önce kalan sürenin doğru hesaplanması; **tam açılış anında mektubun açık olması**; bilinmeyen kimlik. |
-| `DeliveryServiceTests` | 3 | Yalnızca açılmış ve e-postası olan mektuplara bildirim gitmesi; aynı mektuba ikinci kez gönderim yapılmaması; SMTP hatasında hatanın sayılması, mektubun bildirilmemiş kalması ve sonraki turda yeniden gönderilmesi. |
-| `HelperTests` | 8 | Türkiye saati ↔ UTC dönüşümü; Neon tarzı `postgresql://` adresinin Npgsql bağlantı dizesine çevrilmesi (URL kodlu şifre ve `sslmode` dahil); düz bağlantı dizesinin değiştirilmemesi; boş adres hatası; cron anahtarı karşılaştırması (3 durum). |
-
-Birim testlerinde gerçek EF Core sorgularının çalışması için **SQLite in-memory** veritabanı, zaman için **`FakeTimeProvider`**, e-posta için **`FakeEmailSender`** kullanıldı.
-
-**2. Entegrasyon testleri (`Integration/`, 14 test)**: Uygulama `WebApplicationFactory` ile gerçek HTTP hattı (routing, model doğrulama, antiforgery, Razor, durum kodları) üzerinden test edilir. Her test kendi geçici SQLite dosyasıyla izole çalışır.
+**1. Birim testleri (`Unit/`, 15 test)**: İş mantığı, veritabanı ve zaman kontrollü olarak test edilir.
 
 | Sınıf | Test sayısı | Ne doğrulanıyor? |
 | --- | :---: | --- |
-| `ApiTests` | 9 | `/health` → `200 Healthy`; geçerli mektup → `201` ve `Location` başlığı; açılıştan önce `GET` → **`423 Locked`** ve yanıtta mektup metninin **bulunmaması**; zaman ileri sarılınca `200` ve metin; geçmiş tarih → `400` ve `UnlockAt` hatası; başlıksız → `400`; geçersiz e-posta → `400`; bilinmeyen kimlik → `404`; anahtarsız teslim → `401`; anahtarlı teslim → yalnızca açılmış mektup için e-posta. |
+| `LetterServiceTests` | 10 | Geçerli mektubun kaydı; geçmiş tarih, 30 saniye ve 10 yıldan uzun süre reddi; **tam 1 dakika sınırının kabulü**; boş alanların her biri için ayrı hata; metin kırpma; açılıştan önce kalan sürenin doğru hesaplanması; **tam açılış anında mektubun açık olması**; bilinmeyen kimlik. |
+| `HelperTests` | 5 | Türkiye saati ↔ UTC dönüşümü (2 test); Neon tarzı `postgresql://` adresinin Npgsql bağlantı dizesine çevrilmesi (URL kodlu şifre ve `sslmode` dahil); düz bağlantı dizesinin değiştirilmemesi; boş adres hatası. |
+
+Birim testlerinde gerçek EF Core sorgularının çalışması için **SQLite in-memory** veritabanı, zaman için **`FakeTimeProvider`** kullanıldı.
+
+**2. Entegrasyon testleri (`Integration/`, 11 test)**: Uygulama `WebApplicationFactory` ile gerçek HTTP hattı (routing, model doğrulama, antiforgery, Razor, durum kodları) üzerinden test edilir. Her test kendi geçici SQLite dosyasıyla izole çalışır.
+
+| Sınıf | Test sayısı | Ne doğrulanıyor? |
+| --- | :---: | --- |
+| `ApiTests` | 6 | `/health` → `200 Healthy`; geçerli mektup → `201` ve `Location` başlığı; açılıştan önce `GET` → **`423 Locked`** ve yanıtta mektup metninin **bulunmaması**; zaman ileri sarılınca `200` ve metin; geçmiş tarih → `400` ve `UnlockAt` hatası; başlıksız → `400`; bilinmeyen kimlik → `404`. |
 | `PageTests` | 5 | Ana sayfa formu; antiforgery anahtarıyla form gönderimi → `302` yönlendirme → bağlantı sayfası → kilitli mektup sayfası (`423`, metin yok); zaman ileri sarılınca mektup sayfasında metin; geçmiş tarihle form → doğrulama mesajı; bilinmeyen mektup → `404` sayfası. |
 
-**Hata ve çakışma senaryoları:** Ürünün temel hata senaryosu, mektubu zamanından önce açma girişimidir. Bu senaryo hem API (`423 Locked`, JSON) hem sayfa (`423`, geri sayım) düzeyinde test edilir. Geçersiz girişler `400`, bulunamayan kayıtlar `404`, yetkisiz teslim çağrısı `401` ile test edilir.
+**Hata ve çakışma senaryoları:** Ürünün temel hata senaryosu, mektubu zamanından önce açma girişimidir. Bu senaryo hem API (`423 Locked`, JSON) hem sayfa (`423`, geri sayım) düzeyinde test edilir. Geçersiz girişler `400`, bulunamayan kayıtlar `404` ile test edilir.
 
 **Linter:** `dotnet format --verify-no-changes`, `.editorconfig` kurallarına (dosya kapsamlı namespace, süslü parantez zorunluluğu, `using` sıralaması, boşluk ve satır sonu) uymayan her dosyada CI'ı kırar.
 
 **Elle yapılan doğrulamalar:**
 
 - Yayımlanmış (Release) derleme `ASPNETCORE_ENVIRONMENT=Production` ile çalıştırıldı; `/health`, ana sayfa ve Render'ın kullandığı `PORT` değişkeni doğrulandı.
-- Yerel PostgreSQL 16 ile uçtan uca senaryo: tablo oluşturma, mektup kaydı, `423` → 61 saniye sonra `200`, teslim turu (`sent: 1`), ikinci turda tekrar gönderim yapılmaması.
-- Dört sayfa (form, bağlantı, kilitli, açık) başsız Chrome ile ekran görüntüsü alınarak görsel olarak kontrol edildi.
+- Yerel PostgreSQL 16 ile uçtan uca senaryo: tablo oluşturma, mektup kaydı, `423` → 61 saniye sonra `200`.
+- Canlı ortamda (`https://kapsul-mektup.onrender.com`) `/health` → `Healthy` ve ana sayfa kontrol edildi; UptimeRobot izleyicisi `Up` durumunda.
 
 ## Çalıştırma Komutları
 
@@ -62,26 +61,27 @@ CI (`.github/workflows/ci.yml`) her `push` ve `pull_request` olayında sırasıy
 
 | Ölçüt | Sonuç |
 | --- | --- |
-| Toplam test | 35 |
-| Geçen | **35** |
+| Toplam test | 26 |
+| Geçen | **26** |
 | Başarısız | 0 |
 | Atlanan | 0 |
-| Süre | yaklaşık 4 saniye |
-| `dotnet format --verify-no-changes` | 0 / 37 dosyada değişiklik gerekli |
+| Süre | yaklaşık 3 saniye |
+| `dotnet format --verify-no-changes` | Değişiklik gerektiren dosya yok |
 | `dotnet build` | 0 uyarı, 0 hata |
 
 ```text
-Passed!  - Failed: 0, Passed: 35, Skipped: 0, Total: 35 - KapsulMektup.Tests.dll (net10.0)
+Passed!  - Failed: 0, Passed: 26, Skipped: 0, Total: 26 - KapsulMektup.Tests.dll (net10.0)
 ```
 
 Geliştirme sırasında testler gerçek hataları yakaladı: formda antiforgery anahtarının üretilmemesi (5 sayfa testi düştü) ve Türkçe karakterlerin HTML'de kodlanması (1 test düştü). Ayrıntılar `03_AI_WORKFLOW.md` dosyasındadır.
 
+E-posta bildirimi kaldırıldığında (bkz. `02_ARCHITECTURE.md`, ADR-02) yalnızca o özelliğe ait 9 test (teslim servisi, cron uç noktası, e-posta doğrulaması) silindi; kilit ve doğrulama testlerinin tamamı korundu.
+
 ## Bilinen Kısıtlar
 
-- **SMTP ayarlanmamışsa** `LoggingEmailSender` devreye girer: e-posta gönderilmez, yalnızca log yazılır, ancak mektup "bildirildi" olarak işaretlenir. Canlı ortamda `SMTP_HOST` ve `SMTP_FROM` tanımlanmalıdır.
-- **Bildirim gecikmesi:** GitHub Actions zamanlanmış işleri 30 dakikada bir çalışır ve yoğunlukta birkaç dakika gecikebilir. Mektubun açılması bu gecikmeden etkilenmez; yalnızca e-posta geç gelebilir.
+- **Bildirim yok:** Mektup açıldığında kimseye otomatik haber verilmez; bağlantının alıcıyla paylaşılması gerekir.
 - **Testler SQLite üzerinde çalışır.** PostgreSQL'e özgü davranışlar otomatik testlerle değil, elle yapılan uçtan uca senaryo ile doğrulandı. İleride CI'a PostgreSQL servis konteyneri eklenerek entegrasyon testleri iki veritabanında da çalıştırılabilir.
-- **Şema değişiklikleri:** `EnsureCreated` mevcut tabloyu güncellemez. Yeni bir sütun eklenirse EF Core migration'a geçilmelidir.
+- **Şema değişiklikleri:** `EnsureCreated` mevcut tabloyu güncellemez. Canlı veritabanındaki tabloda ilk sürümden kalan, artık kullanılmayan iki boş sütun (`RecipientEmail`, `NotifiedAtUtc`) bulunur; uygulamanın çalışmasını etkilemez. Yeni bir sütun gerekirse EF Core migration'a geçilmelidir.
 - **İstek sınırlama yok:** Aynı istemcinin çok sayıda mektup oluşturması engellenmez. ASP.NET Core rate limiting ara katmanı eklenebilir.
 - **Tarayıcı testleri yok:** Geri sayımın sıfırda sayfayı yenilemesi ve "Kopyala" düğmesi gibi JavaScript davranışları otomatik test edilmedi; elle doğrulandı. Playwright ile uçtan uca tarayıcı testleri eklenebilir.
 - **Saat dilimi:** Tüm saatler UTC+3 kabul edilir; yurt dışındaki kullanıcılar için yerel saat desteği yoktur.
