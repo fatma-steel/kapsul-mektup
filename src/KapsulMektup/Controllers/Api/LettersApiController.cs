@@ -16,7 +16,6 @@ public class LettersApiController(LetterService letterService) : ControllerBase
     {
         var input = new NewLetter(
             request.SenderName,
-            request.RecipientEmail,
             request.Title,
             request.Body,
             request.UnlockAt!.Value.UtcDateTime);

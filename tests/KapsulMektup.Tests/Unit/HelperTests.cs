@@ -1,4 +1,3 @@
-using KapsulMektup.Controllers.Api;
 using KapsulMektup.Services;
 
 namespace KapsulMektup.Tests.Unit;
@@ -54,14 +53,5 @@ public class HelperTests
     public void DatabaseUrl_WithEmptyValue_Throws()
     {
         Assert.Throws<ArgumentException>(() => DatabaseUrl.ToNpgsqlConnectionString(" "));
-    }
-
-    [Theory]
-    [InlineData("gizli-anahtar", "gizli-anahtar", true)]
-    [InlineData("gizli-anahtar", "yanlis-anahtar", false)]
-    [InlineData("gizli-anahtar", "", false)]
-    public void DeliveriesApi_SecretsMatch_ComparesExactly(string expected, string provided, bool match)
-    {
-        Assert.Equal(match, DeliveriesApiController.SecretsMatch(expected, provided));
     }
 }

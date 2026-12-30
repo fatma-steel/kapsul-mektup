@@ -29,19 +29,10 @@
         <span asp-validation-for="Body" class="field-error"></span>
     </div>
 
-    <div class="field-row">
-        <div class="field">
-            <label asp-for="UnlockAtLocal"></label>
-            <input asp-for="UnlockAtLocal" type="datetime-local" />
-            <span asp-validation-for="UnlockAtLocal" class="field-error"></span>
-        </div>
-
-        <div class="field">
-            <label asp-for="RecipientEmail"></label>
-            <input asp-for="RecipientEmail" type="email" placeholder="ornek@mail.com" autocomplete="email" />
-            <span asp-validation-for="RecipientEmail" class="field-error"></span>
-            <small class="hint">Kilit açılınca bu adrese bildirim gider.</small>
-        </div>
+    <div class="field">
+        <label asp-for="UnlockAtLocal"></label>
+        <input asp-for="UnlockAtLocal" type="datetime-local" />
+        <span asp-validation-for="UnlockAtLocal" class="field-error"></span>
     </div>
 
     <button type="submit" class="button">Mektubu kilitle</button>

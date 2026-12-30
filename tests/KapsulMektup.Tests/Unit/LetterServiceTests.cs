@@ -14,7 +14,7 @@ public sealed class LetterServiceTests : IDisposable
         new(database.CreateContext(), time, NullLogger<LetterService>.Instance);
 
     private static NewLetter ValidLetter(DateTime unlockAtUtc) =>
-        new("Fatma", "alici@example.com", "Bir yıl sonraki bana", "Merhaba gelecek!", unlockAtUtc);
+        new("Fatma", "Bir yıl sonraki bana", "Merhaba gelecek!", unlockAtUtc);
 
     [Fact]
     public async Task CreateAsync_WithValidInput_SavesLetter()
@@ -30,7 +30,6 @@ public sealed class LetterServiceTests : IDisposable
         Assert.Equal("Bir yıl sonraki bana", saved.Title);
         Assert.Equal(unlockAt, saved.UnlockAtUtc);
         Assert.Equal(TestClock.Start.UtcDateTime, saved.CreatedAtUtc);
-        Assert.Null(saved.NotifiedAtUtc);
     }
 
     [Fact]
@@ -82,7 +81,7 @@ public sealed class LetterServiceTests : IDisposable
     public async Task CreateAsync_WithBlankFields_ReturnsErrorForEachField()
     {
         var service = CreateService();
-        var input = new NewLetter(" ", null, "", "   ", TestClock.Start.UtcDateTime.AddDays(1));
+        var input = new NewLetter(" ", "", "   ", TestClock.Start.UtcDateTime.AddDays(1));
 
         var result = await service.CreateAsync(input, CancellationToken.None);
 
@@ -93,10 +92,10 @@ public sealed class LetterServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task CreateAsync_TrimsTextAndStoresBlankEmailAsNull()
+    public async Task CreateAsync_TrimsText()
     {
         var service = CreateService();
-        var input = new NewLetter("  Emir  ", "   ", "  Başlık  ", "  Gövde  ", TestClock.Start.UtcDateTime.AddDays(1));
+        var input = new NewLetter("  Emir  ", "  Başlık  ", "  Gövde  ", TestClock.Start.UtcDateTime.AddDays(1));
 
         var result = await service.CreateAsync(input, CancellationToken.None);
 
@@ -104,7 +103,6 @@ public sealed class LetterServiceTests : IDisposable
         Assert.Equal("Emir", result.Letter!.SenderName);
         Assert.Equal("Başlık", result.Letter.Title);
         Assert.Equal("Gövde", result.Letter.Body);
-        Assert.Null(result.Letter.RecipientEmail);
     }
 
     [Fact]

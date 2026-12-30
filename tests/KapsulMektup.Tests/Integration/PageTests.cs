@@ -25,7 +25,6 @@ public partial class PageTests
         ["Title"] = "Sınav sonrası",
         ["Body"] = "Umarım finaller iyi geçmiştir.",
         ["UnlockAtLocal"] = unlockAtLocal,
-        ["RecipientEmail"] = string.Empty,
     };
 
     [Fact]

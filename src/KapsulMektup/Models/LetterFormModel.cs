@@ -9,11 +9,6 @@ public class LetterFormModel
     [Display(Name = "Gönderen")]
     public string SenderName { get; set; } = string.Empty;
 
-    [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi yazın.")]
-    [StringLength(Letter.EmailMaxLength, ErrorMessage = "E-posta en fazla {1} karakter olabilir.")]
-    [Display(Name = "Alıcı e-postası (isteğe bağlı)")]
-    public string? RecipientEmail { get; set; }
-
     [Required(ErrorMessage = "Mektuba bir başlık verin.")]
     [StringLength(Letter.TitleMaxLength, ErrorMessage = "Başlık en fazla {1} karakter olabilir.")]
     [Display(Name = "Başlık")]

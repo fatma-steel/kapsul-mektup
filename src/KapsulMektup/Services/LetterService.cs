@@ -53,7 +53,6 @@ public class LetterService(AppDbContext db, TimeProvider timeProvider, ILogger<L
         {
             Id = Guid.NewGuid(),
             SenderName = input.SenderName.Trim(),
-            RecipientEmail = string.IsNullOrWhiteSpace(input.RecipientEmail) ? null : input.RecipientEmail.Trim(),
             Title = input.Title.Trim(),
             Body = input.Body.Trim(),
             CreatedAtUtc = UtcNow,
