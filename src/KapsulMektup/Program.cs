@@ -34,18 +34,6 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<LetterService>();
-builder.Services.AddScoped<DeliveryService>();
-
-var smtpOptions = SmtpOptions.FromConfiguration(builder.Configuration);
-builder.Services.AddSingleton(smtpOptions);
-if (smtpOptions.IsConfigured)
-{
-    builder.Services.AddSingleton<IEmailSender, SmtpEmailSender>();
-}
-else
-{
-    builder.Services.AddSingleton<IEmailSender, LoggingEmailSender>();
-}
 
 builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>("database");
 
@@ -63,9 +51,8 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.EnsureCreated();
     app.Logger.LogInformation(
-        "Veritabanı hazır. Sağlayıcı: {Provider}, e-posta: {EmailMode}",
-        db.Database.ProviderName,
-        smtpOptions.IsConfigured ? "SMTP" : "yalnızca log");
+        "Veritabanı hazır. Sağlayıcı: {Provider}",
+        db.Database.ProviderName);
 }
 
 app.UseForwardedHeaders();

@@ -20,12 +20,6 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql://kapsul:kapsul@db:5432/kapsul
-      CRON_SECRET: ${CRON_SECRET:-yerel-gizli-anahtar}
-      SMTP_HOST: ${SMTP_HOST:-}
-      SMTP_PORT: ${SMTP_PORT:-587}
-      SMTP_USER: ${SMTP_USER:-}
-      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      SMTP_FROM: ${SMTP_FROM:-}
     ports:
       - "8080:8080"
 

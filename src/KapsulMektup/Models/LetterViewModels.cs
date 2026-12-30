@@ -1,6 +1,6 @@
 namespace KapsulMektup.Models;
 
-public record LetterCreatedViewModel(Guid Id, string Title, string Link, DateTime UnlockAtUtc, bool HasEmail);
+public record LetterCreatedViewModel(Guid Id, string Title, string Link, DateTime UnlockAtUtc);
 
 public record LockedLetterViewModel(string Title, string SenderName, DateTime CreatedAtUtc, DateTime UnlockAtUtc, long RemainingSeconds);
 

@@ -28,7 +28,6 @@ public class HomeController(LetterService letterService) : Controller
 
         var input = new NewLetter(
             model.SenderName,
-            model.RecipientEmail,
             model.Title,
             model.Body,
             TurkeyTime.ToUtc(model.UnlockAtLocal.Value));
@@ -62,7 +61,7 @@ public class HomeController(LetterService letterService) : Controller
 
         var letter = lookup.Letter;
         var link = $"{Request.Scheme}://{Request.Host}/m/{letter.Id}";
-        return View(new LetterCreatedViewModel(letter.Id, letter.Title, link, letter.UnlockAtUtc, letter.RecipientEmail is not null));
+        return View(new LetterCreatedViewModel(letter.Id, letter.Title, link, letter.UnlockAtUtc));
     }
 
     [HttpGet("/nasil-calisir")]
