@@ -8,7 +8,7 @@ Kapsül Mektup, geleceğe kilitli mektup bırakmanızı sağlayan bir web uygula
 
 - **Canlı Uygulama:** https://kapsul-mektup.onrender.com
 - **Health Check:** https://kapsul-mektup.onrender.com/health
-- **Demo Videosu:** https://youtu.be/DEMO-VIDEO-LINKI
+- **Demo Videosu:** https://youtu.be/5OmJhjaX25g
 
 > Uygulama Render'ın ücretsiz planında çalışır. Uyku moduna geçmemesi için UptimeRobot `/health` adresini 5 dakikada bir kontrol eder.
 
